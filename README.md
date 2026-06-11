@@ -1,31 +1,31 @@
 # AI Dev Tasks
 
-Welcome to **AI Dev Tasks**! This repository provides a collection of markdown files designed to supercharge your feature development workflow with AI-powered IDEs and CLIs. These tools work with any AI coding assistant including [Amp](https://ampcode.com), Claude Code, Windsurf, and others. By leveraging these structured prompts, you can systematically approach building features, from ideation to implementation, with built-in checkpoints for verification.
+Добро пожаловать в **AI Dev Tasks**! Этот репозиторий содержит набор markdown-файлов, которые существенно ускоряют workflow разработки фич с помощью AI-инструментов — IDE и CLI. Эти инструменты работают с любым AI-ассистентом для кодинга, включая [Amp](https://ampcode.com), Claude Code, Windsurf и другие. Используя эти структурированные промпты, ты можешь системно подходить к созданию фич — от идеи до реализации — со встроенными контрольными точками для проверки.
 
-Stop wrestling with monolithic AI requests and start guiding your AI collaborator step-by-step!
+Хватит бороться с монолитными запросами к AI — начни вести своего AI-соавтора шаг за шагом!
 
-## The Core Idea
+## Основная идея
 
-Building complex features with AI can sometimes feel like a black box. This workflow aims to bring structure, clarity, and control to the process by:
+Создание сложных фич с помощью AI порой ощущается как чёрный ящик. Этот workflow призван добавить процессу структуру, ясность и контроль за счёт:
 
-1. **Defining Scope:** Clearly outlining what needs to be built with a Product Requirement Document (PRD).
-2. **Detailed Planning:** Breaking down the PRD into a granular, actionable task list.
-3. **Iterative Implementation:** Guiding the AI to tackle one task at a time, allowing you to review and approve each change.
+1. **Определения объёма работ:** чёткое описание того, что нужно построить, с помощью PRD (Product Requirement Document — документ требований к продукту).
+2. **Детального планирования:** разбиение PRD на гранулярный, выполнимый список задач.
+3. **Итеративной реализации:** AI направляется так, чтобы выполнять по одной задаче за раз, давая тебе возможность проверить и одобрить каждое изменение.
 
-This structured approach helps ensure the AI stays on track, makes it easier to debug issues, and gives you confidence in the generated code.
+Такой структурированный подход помогает удерживать AI на верном курсе, упрощает отладку проблем и даёт уверенность в сгенерированном коде.
 
-## Workflow: From Idea to Implemented Feature
+## Workflow: от идеи до реализованной фичи
 
-Here's the step-by-step process using the `.md` files in this repository:
+Вот пошаговый процесс с использованием `.md`-файлов из этого репозитория:
 
-### 1. Create a Product Requirement Document (PRD)
+### 1. Создай PRD (Product Requirement Document)
 
-First, lay out the blueprint for your feature. A PRD clarifies what you're building, for whom, and why.
+Сначала составь план фичи. PRD проясняет, что ты строишь, для кого и зачем.
 
-You can create a lightweight PRD directly within your AI tool of choice:
+Лёгкий PRD можно создать прямо в твоём AI-инструменте:
 
-1. Ensure you have the `create-prd.md` file from this repository accessible.
-2. In your AI tool, initiate PRD creation:
+1. Убедись, что файл `create-prd.md` из этого репозитория доступен.
+2. В своём AI-инструменте запусти создание PRD:
 
     ```text
     Use @create-prd.md
@@ -34,97 +34,97 @@ You can create a lightweight PRD directly within your AI tool of choice:
     ```
 
 
-    ![Example of initiating PRD creation](https://pbs.twimg.com/media/Go6DDlyX0AAS7JE?format=jpg&name=large)
+    ![Пример запуска создания PRD](https://pbs.twimg.com/media/Go6DDlyX0AAS7JE?format=jpg&name=large)
 
-### 2. Generate Your Task List from the PRD
+### 2. Сгенерируй список задач из PRD
 
-With your PRD drafted (e.g., `MyFeature-PRD.md`), the next step is to generate a detailed, step-by-step implementation plan for your AI Developer.
+Когда черновик PRD готов (например, `MyFeature-PRD.md`), следующий шаг — сгенерировать детальный пошаговый план реализации для твоего AI-разработчика.
 
-1. Ensure you have `generate-tasks.md` accessible.
-2. In your AI tool, use the PRD to create tasks:
+1. Убедись, что файл `generate-tasks.md` доступен.
+2. В своём AI-инструменте создай задачи на основе PRD:
 
     ```text
     Now take @MyFeature-PRD.md and create tasks using @generate-tasks.md
     ```
-    *(Note: Replace `@MyFeature-PRD.md` with the actual filename of the PRD you generated in step 1.)*
+    *(Примечание: замени `@MyFeature-PRD.md` на фактическое имя файла PRD, сгенерированного на шаге 1.)*
 
-    ![Example of generating tasks from PRD](https://pbs.twimg.com/media/Go6FITbWkAA-RCT?format=jpg&name=medium)
+    ![Пример генерации задач из PRD](https://pbs.twimg.com/media/Go6FITbWkAA-RCT?format=jpg&name=medium)
 
-### 3. Examine Your Task List
+### 3. Изучи список задач
 
-You'll now have a well-structured task list, often with tasks and sub-tasks, ready for the AI to start working on. This provides a clear roadmap for implementation.
+Теперь у тебя есть хорошо структурированный список задач, часто с задачами и подзадачами, готовый к тому, чтобы AI начал работу. Это даёт чёткую дорожную карту реализации.
 
-![Example of a generated task list](https://pbs.twimg.com/media/Go6GNuOWsAEcSDm?format=jpg&name=medium)
+![Пример сгенерированного списка задач](https://pbs.twimg.com/media/Go6GNuOWsAEcSDm?format=jpg&name=medium)
 
-### 4. Instruct the AI to Work Through Tasks (and Mark Completion)
+### 4. Поручи AI выполнять задачи (и отмечать выполненное)
 
-To ensure methodical progress and allow for verification, instruct the AI to work through the task list one sub-task at a time.
+Чтобы обеспечить методичный прогресс и возможность проверки, поручи AI проходить список задач по одной подзадаче за раз.
 
-1. In your AI tool, tell the AI to start with the first task (e.g., `1.1`):
+1. В своём AI-инструменте скажи AI начать с первой задачи (например, `1.1`):
 
     ```text
     Please start on task 1.1 from the generated task list.
     ```
 
-    The AI will attempt the task and then prompt you to review.
+    AI попытается выполнить задачу и затем предложит тебе проверить результат.
 
-    ![Example of starting on a task](https://pbs.twimg.com/media/Go6I41KWcAAAlHc?format=jpg&name=medium)
+    ![Пример старта работы над задачей](https://pbs.twimg.com/media/Go6I41KWcAAAlHc?format=jpg&name=medium)
 
-### 5. Progress
+### 5. Прогресс
 
-The AI will continue working through the remaining tasks in the list.
+AI продолжит работу над оставшимися задачами списка.
 
-![Example of a progressing task list with completed items](https://pbs.twimg.com/media/Go6KrXZWkAA_UuX?format=jpg&name=medium)
+![Пример продвигающегося списка задач с выполненными пунктами](https://pbs.twimg.com/media/Go6KrXZWkAA_UuX?format=jpg&name=medium)
 
-While it's not always perfect, this method has proven to be a very reliable way to build out larger features with AI assistance.
+Метод не всегда идеален, но он зарекомендовал себя как очень надёжный способ строить крупные фичи с помощью AI.
 
-### Video Demonstration
+### Видеодемонстрация
 
-If you'd like to see this in action, I demonstrated it on [Claire Vo's "How I AI" podcast](https://www.youtube.com/watch?v=fD4ktSkNCw4).
+Если хочешь увидеть это в действии, я демонстрировал подход в [подкасте Claire Vo «How I AI»](https://www.youtube.com/watch?v=fD4ktSkNCw4).
 
-[![Demonstration of AI Dev Tasks on How I AI Podcast](https://img.youtube.com/vi/fD4ktSkNCw4/maxresdefault.jpg)](https://www.youtube.com/watch?v=fD4ktSkNCw4).
+[![Демонстрация AI Dev Tasks в подкасте How I AI](https://img.youtube.com/vi/fD4ktSkNCw4/maxresdefault.jpg)](https://www.youtube.com/watch?v=fD4ktSkNCw4).
 
-## Files in this Repository
+## Файлы в этом репозитории
 
-* **`create-prd.md`**: Guides the AI in generating a Product Requirement Document for your feature.
-* **`generate-tasks.md`**: Takes a PRD markdown file as input and helps the AI break it down into a detailed, step-by-step implementation task list.
+* **`create-prd.md`**: направляет AI при генерации Product Requirement Document (PRD) для твоей фичи.
+* **`generate-tasks.md`**: принимает на вход markdown-файл PRD и помогает AI разбить его на детальный пошаговый список задач реализации.
 
-## Benefits
+## Преимущества
 
-* **Structured Development:** Enforces a clear process from idea to code.
-* **Step-by-Step Verification:** Allows you to review and approve AI-generated code at each small step, ensuring quality and control.
-* **Manages Complexity:** Breaks down large features into smaller, digestible tasks for the AI, reducing the chance of it getting lost or generating overly complex, incorrect code.
-* **Improved Reliability:** Offers a more dependable approach to leveraging AI for significant development work compared to single, large prompts.
-* **Clear Progress Tracking:** Provides a visual representation of completed tasks, making it easy to see how much has been done and what's next.
+* **Структурированная разработка:** задаёт чёткий процесс от идеи до кода.
+* **Пошаговая проверка:** позволяет проверять и одобрять сгенерированный AI код на каждом небольшом шаге, обеспечивая качество и контроль.
+* **Управление сложностью:** разбивает крупные фичи на небольшие, посильные для AI задачи, снижая риск того, что он собьётся с курса или сгенерирует чрезмерно сложный, некорректный код.
+* **Повышенная надёжность:** даёт более предсказуемый способ использовать AI для серьёзной разработки по сравнению с одиночными большими промптами.
+* **Прозрачное отслеживание прогресса:** даёт наглядное представление о выполненных задачах — легко видеть, сколько сделано и что дальше.
 
-## How to Use
+## Как использовать
 
-1. **Clone or Download:** Get these `.md` files into your project or a central location where your AI tool can access them.
+1. **Клонируй или скачай:** помести эти `.md`-файлы в свой проект или в общее место, доступное твоему AI-инструменту.
    ```bash
    git clone https://github.com/snarktank/ai-dev-tasks.git
    ```
-2. **Follow the Workflow:** Systematically use the `.md` files in your AI assistant as described in the workflow above.
-3. **Adapt and Iterate:**
-    * Feel free to modify the prompts within the `.md` files to better suit your specific needs or coding style.
-    * If the AI struggles with a task, try rephrasing your initial feature description or breaking down tasks even further.
+2. **Следуй workflow:** системно используй `.md`-файлы в своём AI-ассистенте, как описано в workflow выше.
+3. **Адаптируй и итерируй:**
+    * Смело правь промпты внутри `.md`-файлов под свои конкретные нужды или стиль кода.
+    * Если AI не справляется с задачей, попробуй переформулировать исходное описание фичи или разбить задачи ещё мельче.
 
 
 
-## Tips for Success
+## Советы для успешной работы
 
-* **Be Specific:** The more context and clear instructions you provide (both in your initial feature description and any clarifications), the better the AI's output will be.
-* **Correct File Tagging:** Always ensure you're accurately tagging the PRD filename (e.g., `@MyFeature-PRD.md`) when generating tasks.
-* **Patience and Iteration:** AI is a powerful tool, but it's not magic. Be prepared to guide, correct, and iterate. This workflow is designed to make that iteration process smoother.
+* **Будь конкретен:** чем больше контекста и чётких инструкций ты дашь (и в исходном описании фичи, и в уточнениях), тем лучше будет результат AI.
+* **Корректно указывай файлы:** всегда проверяй, что при генерации задач ты точно указываешь имя файла PRD (например, `@MyFeature-PRD.md`).
+* **Терпение и итерации:** AI — мощный инструмент, но не магия. Будь готов направлять, исправлять и итерировать. Этот workflow создан, чтобы сделать процесс итераций более гладким.
 
-## Contributing
+## Участие в проекте
 
-Got ideas to improve these `.md` files or have new ones that fit this workflow? Contributions are welcome!
+Есть идеи, как улучшить эти `.md`-файлы, или новые файлы, которые вписываются в этот workflow? Вклад приветствуется!
 
-Please feel free to:
+Не стесняйся:
 
-* Open an issue to discuss changes or suggest new features.
-* Submit a pull request with your enhancements.
+* Открыть issue, чтобы обсудить изменения или предложить новые возможности.
+* Отправить pull request со своими улучшениями.
 
 ---
 
-Happy AI-assisted developing!
+Удачной разработки с AI!

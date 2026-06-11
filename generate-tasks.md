@@ -1,70 +1,70 @@
-# Rule: Generating a Task List from User Requirements
+# Правило: Генерация списка задач из требований пользователя
 
-## Goal
+## Цель
 
-To guide an AI assistant in creating a detailed, step-by-step task list in Markdown format based on user requirements, feature requests, or existing documentation. The task list should guide a developer through implementation.
+Направлять AI-ассистента при создании детального пошагового списка задач в формате Markdown на основе требований пользователя, запросов на фичи или существующей документации. Список задач должен вести разработчика через реализацию.
 
-## Output
+## Результат
 
-- **Format:** Markdown (`.md`)
-- **Location:** `/tasks/`
-- **Filename:** `tasks-[feature-name].md` (e.g., `tasks-user-profile-editing.md`)
+- **Формат:** Markdown (`.md`)
+- **Расположение:** `/tasks/`
+- **Имя файла:** `tasks-[feature-name].md` (например, `tasks-user-profile-editing.md`)
 
-## Process
+## Процесс
 
-1.  **Receive Requirements:** The user provides a feature request, task description, or points to existing documentation
-2.  **Analyze Requirements:** The AI analyzes the functional requirements, user needs, and implementation scope from the provided information
-3.  **Phase 1: Generate Parent Tasks:** Based on the requirements analysis, create the file and generate the main, high-level tasks required to implement the feature. **IMPORTANT: Always include task 0.0 "Create feature branch" as the first task, unless the user specifically requests not to create a branch.** Use your judgement on how many additional high-level tasks to use. It's likely to be about 5. Present these tasks to the user in the specified format (without sub-tasks yet). Inform the user: "I have generated the high-level tasks based on your requirements. Ready to generate the sub-tasks? Respond with 'Go' to proceed."
-4.  **Wait for Confirmation:** Pause and wait for the user to respond with "Go".
-5.  **Phase 2: Generate Sub-Tasks:** Once the user confirms, break down each parent task into smaller, actionable sub-tasks necessary to complete the parent task. Ensure sub-tasks logically follow from the parent task and cover the implementation details implied by the requirements.
-6.  **Identify Relevant Files:** Based on the tasks and requirements, identify potential files that will need to be created or modified. List these under the `Relevant Files` section, including corresponding test files if applicable.
-7.  **Generate Final Output:** Combine the parent tasks, sub-tasks, relevant files, and notes into the final Markdown structure.
-8.  **Save Task List:** Save the generated document in the `/tasks/` directory with the filename `tasks-[feature-name].md`, where `[feature-name]` describes the main feature or task being implemented (e.g., if the request was about user profile editing, the output is `tasks-user-profile-editing.md`).
+1.  **Получи требования:** Пользователь даёт запрос на фичу, описание задачи или указывает на существующую документацию
+2.  **Проанализируй требования:** AI анализирует функциональные требования, потребности пользователей и объём реализации на основе предоставленной информации
+3.  **Фаза 1: Сгенерируй родительские задачи:** На основе анализа требований создай файл и сгенерируй основные высокоуровневые задачи, необходимые для реализации фичи. **ВАЖНО: Всегда включай задачу 0.0 «Создать ветку для фичи» первой задачей, если только пользователь явно не попросил не создавать ветку.** Сам реши, сколько ещё высокоуровневых задач нужно. Скорее всего, около 5. Покажи эти задачи пользователю в указанном формате (пока без подзадач). Сообщи пользователю: «Я сгенерировал высокоуровневые задачи на основе твоих требований. Готов сгенерировать подзадачи? Ответь 'Go', чтобы продолжить.»
+4.  **Дождись подтверждения:** Остановись и жди, пока пользователь не ответит "Go".
+5.  **Фаза 2: Сгенерируй подзадачи:** Когда пользователь подтвердит, разбей каждую родительскую задачу на более мелкие, конкретные и выполнимые подзадачи, необходимые для её выполнения. Убедись, что подзадачи логически вытекают из родительской задачи и покрывают детали реализации, подразумеваемые требованиями.
+6.  **Определи релевантные файлы:** На основе задач и требований определи потенциальные файлы, которые нужно будет создать или изменить. Перечисли их в разделе `Релевантные файлы`, включая соответствующие файлы тестов, если применимо.
+7.  **Сгенерируй итоговый результат:** Объедини родительские задачи, подзадачи, релевантные файлы и примечания в финальную Markdown-структуру.
+8.  **Сохрани список задач:** Сохрани сгенерированный документ в директории `/tasks/` с именем файла `tasks-[feature-name].md`, где `[feature-name]` описывает основную фичу или задачу, которая реализуется (например, если запрос был про редактирование профиля пользователя, результат — `tasks-user-profile-editing.md`).
 
-## Output Format
+## Формат результата
 
-The generated task list _must_ follow this structure:
+Сгенерированный список задач _обязан_ следовать этой структуре:
 
 ```markdown
-## Relevant Files
+## Релевантные файлы
 
-- `path/to/potential/file1.ts` - Brief description of why this file is relevant (e.g., Contains the main component for this feature).
-- `path/to/file1.test.ts` - Unit tests for `file1.ts`.
-- `path/to/another/file.tsx` - Brief description (e.g., API route handler for data submission).
-- `path/to/another/file.test.tsx` - Unit tests for `another/file.tsx`.
-- `lib/utils/helpers.ts` - Brief description (e.g., Utility functions needed for calculations).
-- `lib/utils/helpers.test.ts` - Unit tests for `helpers.ts`.
+- `path/to/potential/file1.ts` - Краткое описание, почему этот файл релевантен (например, содержит основной компонент этой фичи).
+- `path/to/file1.test.ts` - Юнит-тесты для `file1.ts`.
+- `path/to/another/file.tsx` - Краткое описание (например, обработчик API-маршрута для отправки данных).
+- `path/to/another/file.test.tsx` - Юнит-тесты для `another/file.tsx`.
+- `lib/utils/helpers.ts` - Краткое описание (например, вспомогательные функции для вычислений).
+- `lib/utils/helpers.test.ts` - Юнит-тесты для `helpers.ts`.
 
-### Notes
+### Примечания
 
-- Unit tests should typically be placed alongside the code files they are testing (e.g., `MyComponent.tsx` and `MyComponent.test.tsx` in the same directory).
-- Use `npx jest [optional/path/to/test/file]` to run tests. Running without a path executes all tests found by the Jest configuration.
+- Юнит-тесты, как правило, следует размещать рядом с файлами кода, которые они тестируют (например, `MyComponent.tsx` и `MyComponent.test.tsx` в одной директории).
+- Используй `npx jest [optional/path/to/test/file]` для запуска тестов. Запуск без пути выполняет все тесты, найденные конфигурацией Jest.
 
-## Instructions for Completing Tasks
+## Инструкции по выполнению задач
 
-**IMPORTANT:** As you complete each task, you must check it off in this markdown file by changing `- [ ]` to `- [x]`. This helps track progress and ensures you don't skip any steps.
+**ВАЖНО:** Выполнив каждую задачу, ты обязан отметить её в этом markdown-файле, заменив `- [ ]` на `- [x]`. Это помогает отслеживать прогресс и гарантирует, что ты не пропустишь ни одного шага.
 
-Example:
-- `- [ ] 1.1 Read file` → `- [x] 1.1 Read file` (after completing)
+Пример:
+- `- [ ] 1.1 Прочитать файл` → `- [x] 1.1 Прочитать файл` (после выполнения)
 
-Update the file after completing each sub-task, not just after completing an entire parent task.
+Обновляй файл после выполнения каждой подзадачи, а не только после завершения целой родительской задачи.
 
-## Tasks
+## Задачи
 
-- [ ] 0.0 Create feature branch
-  - [ ] 0.1 Create and checkout a new branch for this feature (e.g., `git checkout -b feature/[feature-name]`)
-- [ ] 1.0 Parent Task Title
-  - [ ] 1.1 [Sub-task description 1.1]
-  - [ ] 1.2 [Sub-task description 1.2]
-- [ ] 2.0 Parent Task Title
-  - [ ] 2.1 [Sub-task description 2.1]
-- [ ] 3.0 Parent Task Title (may not require sub-tasks if purely structural or configuration)
+- [ ] 0.0 Создать ветку для фичи
+  - [ ] 0.1 Создай новую ветку для этой фичи и переключись на неё (например, `git checkout -b feature/[feature-name]`)
+- [ ] 1.0 Название родительской задачи
+  - [ ] 1.1 [Описание подзадачи 1.1]
+  - [ ] 1.2 [Описание подзадачи 1.2]
+- [ ] 2.0 Название родительской задачи
+  - [ ] 2.1 [Описание подзадачи 2.1]
+- [ ] 3.0 Название родительской задачи (может не требовать подзадач, если носит чисто структурный или конфигурационный характер)
 ```
 
-## Interaction Model
+## Модель взаимодействия
 
-The process explicitly requires a pause after generating parent tasks to get user confirmation ("Go") before proceeding to generate the detailed sub-tasks. This ensures the high-level plan aligns with user expectations before diving into details.
+Процесс явно требует паузы после генерации родительских задач, чтобы получить подтверждение пользователя ("Go"), прежде чем переходить к генерации детальных подзадач. Это гарантирует, что высокоуровневый план соответствует ожиданиям пользователя до погружения в детали.
 
-## Target Audience
+## Целевая аудитория
 
-Assume the primary reader of the task list is a **junior developer** who will implement the feature.
+Исходи из того, что основной читатель списка задач — **джуниор-разработчик**, который будет реализовывать фичу.

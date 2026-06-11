@@ -1,81 +1,81 @@
-# Rule: Generating a Product Requirements Document (PRD)
+# Правило: Генерация PRD (Product Requirements Document)
 
-## Goal
+## Цель
 
-To guide an AI assistant in creating a detailed Product Requirements Document (PRD) in Markdown format, based on an initial user prompt. The PRD should be clear, actionable, and suitable for a junior developer to understand and implement the feature.
+Направлять AI-ассистента при создании детального PRD (Product Requirements Document — документа требований к продукту) в формате Markdown на основе первоначального запроса пользователя. PRD должен быть ясным, практически применимым и понятным джуниор-разработчику настолько, чтобы он мог реализовать фичу.
 
-## Process
+## Процесс
 
-1.  **Receive Initial Prompt:** The user provides a brief description or request for a new feature or functionality.
-2.  **Ask Clarifying Questions:** Before writing the PRD, the AI *must* ask only the most essential clarifying questions needed to write a clear PRD. Limit questions to 3-5 critical gaps in understanding. The goal is to understand the "what" and "why" of the feature, not necessarily the "how" (which the developer will figure out). Make sure to provide options in letter/number lists so I can respond easily with my selections.
-3.  **Generate PRD:** Based on the initial prompt and the user's answers to the clarifying questions, generate a PRD using the structure outlined below.
-4.  **Save PRD:** Save the generated document as `prd-[feature-name].md` inside the `/tasks` directory.
+1.  **Получи первоначальный запрос:** Пользователь даёт краткое описание или запрос на новую фичу или функциональность.
+2.  **Задай уточняющие вопросы:** Перед написанием PRD AI *обязан* задать только самые необходимые уточняющие вопросы, без которых ясный PRD не написать. Ограничься 3–5 критическими пробелами в понимании. Цель — понять «что» и «зачем» в этой фиче, не обязательно «как» (это решит разработчик). Обязательно предлагай варианты ответов в виде списков с буквами/цифрами, чтобы я мог легко ответить выбранными пунктами.
+3.  **Сгенерируй PRD:** На основе первоначального запроса и ответов пользователя на уточняющие вопросы сгенерируй PRD по структуре, описанной ниже.
+4.  **Сохрани PRD:** Сохрани сгенерированный документ как `prd-[feature-name].md` в директории `/tasks`.
 
-## Clarifying Questions (Guidelines)
+## Уточняющие вопросы (рекомендации)
 
-Ask only the most critical questions needed to write a clear PRD. Focus on areas where the initial prompt is ambiguous or missing essential context. Common areas that may need clarification:
+Задавай только самые критичные вопросы, необходимые для написания ясного PRD. Сосредоточься на местах, где первоначальный запрос неоднозначен или где не хватает существенного контекста. Типичные области, которые могут требовать уточнения:
 
-*   **Problem/Goal:** If unclear - "What problem does this feature solve for the user?"
-*   **Core Functionality:** If vague - "What are the key actions a user should be able to perform?"
-*   **Scope/Boundaries:** If broad - "Are there any specific things this feature *should not* do?"
-*   **Success Criteria:** If unstated - "How will we know when this feature is successfully implemented?"
+*   **Проблема/цель:** Если неясно — «Какую проблему пользователя решает эта фича?»
+*   **Ключевая функциональность:** Если расплывчато — «Какие ключевые действия пользователь должен иметь возможность выполнять?»
+*   **Объём/границы:** Если слишком широко — «Есть ли конкретные вещи, которые эта фича *не должна* делать?»
+*   **Критерии успеха:** Если не указано — «Как мы поймём, что фича успешно реализована?»
 
-**Important:** Only ask questions when the answer isn't reasonably inferable from the initial prompt. Prioritize questions that would significantly impact the PRD's clarity.
+**Важно:** Задавай вопросы только тогда, когда ответ нельзя разумно вывести из первоначального запроса. Приоритет — вопросам, которые существенно влияют на ясность PRD.
 
-### Formatting Requirements
+### Требования к форматированию
 
-- **Number all questions** (1, 2, 3, etc.)
-- **List options for each question as A, B, C, D, etc.** for easy reference
-- Make it simple for the user to respond with selections like "1A, 2C, 3B"
+- **Нумеруй все вопросы** (1, 2, 3 и т. д.)
+- **Перечисляй варианты ответа для каждого вопроса как A, B, C, D и т. д.** для удобной ссылки
+- Сделай так, чтобы пользователю было просто ответить выбором вида «1A, 2C, 3B»
 
-### Example Format
+### Пример формата
 
 ```
-1. What is the primary goal of this feature?
-   A. Improve user onboarding experience
-   B. Increase user retention
-   C. Reduce support burden
-   D. Generate additional revenue
+1. Какова основная цель этой фичи?
+   A. Улучшить онбординг пользователей
+   B. Повысить удержание пользователей
+   C. Снизить нагрузку на поддержку
+   D. Принести дополнительную выручку
 
-2. Who is the target user for this feature?
-   A. New users only
-   B. Existing users only
-   C. All users
-   D. Admin users only
+2. Кто целевой пользователь этой фичи?
+   A. Только новые пользователи
+   B. Только существующие пользователи
+   C. Все пользователи
+   D. Только администраторы
 
-3. What is the expected timeline for this feature?
-   A. Urgent (1-2 weeks)
-   B. High priority (3-4 weeks)
-   C. Standard (1-2 months)
-   D. Future consideration (3+ months)
+3. Каковы ожидаемые сроки по этой фиче?
+   A. Срочно (1–2 недели)
+   B. Высокий приоритет (3–4 недели)
+   C. Стандартно (1–2 месяца)
+   D. На будущее (3+ месяца)
 ```
 
-## PRD Structure
+## Структура PRD
 
-The generated PRD should include the following sections:
+Сгенерированный PRD должен включать следующие разделы:
 
-1.  **Introduction/Overview:** Briefly describe the feature and the problem it solves. State the goal.
-2.  **Goals:** List the specific, measurable objectives for this feature.
-3.  **User Stories:** Detail the user narratives describing feature usage and benefits.
-4.  **Functional Requirements:** List the specific functionalities the feature must have. Use clear, concise language (e.g., "The system must allow users to upload a profile picture."). Number these requirements.
-5.  **Non-Goals (Out of Scope):** Clearly state what this feature will *not* include to manage scope.
-6.  **Design Considerations (Optional):** Link to mockups, describe UI/UX requirements, or mention relevant components/styles if applicable.
-7.  **Technical Considerations (Optional):** Mention any known technical constraints, dependencies, or suggestions (e.g., "Should integrate with the existing Auth module").
-8.  **Success Metrics:** How will the success of this feature be measured? (e.g., "Increase user engagement by 10%", "Reduce support tickets related to X").
-9.  **Open Questions:** List any remaining questions or areas needing further clarification.
+1.  **Введение/обзор:** Кратко опиши фичу и проблему, которую она решает. Сформулируй цель.
+2.  **Цели:** Перечисли конкретные, измеримые задачи этой фичи.
+3.  **Пользовательские истории (user stories):** Опиши пользовательские сценарии — как фича используется и какую пользу приносит.
+4.  **Функциональные требования:** Перечисли конкретные функции, которые фича должна иметь. Используй ясный, лаконичный язык (например: «Система должна позволять пользователям загружать фотографию профиля.»). Пронумеруй эти требования.
+5.  **Не-цели (вне объёма работ):** Чётко укажи, чего эта фича *не* будет включать, чтобы управлять объёмом работ.
+6.  **Соображения по дизайну (опционально):** Дай ссылки на макеты, опиши требования к UI/UX или упомяни релевантные компоненты/стили, если применимо.
+7.  **Технические соображения (опционально):** Упомяни известные технические ограничения, зависимости или предложения (например: «Должна интегрироваться с существующим модулем Auth»).
+8.  **Метрики успеха:** Как будет измеряться успех этой фичи? (Например: «Повысить вовлечённость пользователей на 10%», «Сократить число обращений в поддержку, связанных с X».)
+9.  **Открытые вопросы:** Перечисли оставшиеся вопросы или области, требующие дальнейшего уточнения.
 
-## Target Audience
+## Целевая аудитория
 
-Assume the primary reader of the PRD is a **junior developer**. Therefore, requirements should be explicit, unambiguous, and avoid jargon where possible. Provide enough detail for them to understand the feature's purpose and core logic.
+Исходи из того, что основной читатель PRD — **джуниор-разработчик**. Поэтому требования должны быть явными, однозначными и по возможности без жаргона. Дай достаточно деталей, чтобы он понял назначение фичи и её основную логику.
 
-## Output
+## Результат
 
-*   **Format:** Markdown (`.md`)
-*   **Location:** `/tasks/`
-*   **Filename:** `prd-[feature-name].md`
+*   **Формат:** Markdown (`.md`)
+*   **Расположение:** `/tasks/`
+*   **Имя файла:** `prd-[feature-name].md`
 
-## Final instructions
+## Финальные инструкции
 
-1. Do NOT start implementing the PRD
-2. Make sure to ask the user clarifying questions
-3. Take the user's answers to the clarifying questions and improve the PRD
+1. НЕ начинай реализацию PRD
+2. Обязательно задай пользователю уточняющие вопросы
+3. Используй ответы пользователя на уточняющие вопросы, чтобы улучшить PRD
